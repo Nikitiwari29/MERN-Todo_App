@@ -10,6 +10,7 @@ import Signup from './Signup.jsx'
 import Dashboard from './pages/dashboard.jsx';
 import Profile from './pages/profile.jsx';
 
+const API_URL = import.meta.env.VITE_API_URL;
 function App() {
   const [todo, settodo] = useState("")
   const [searchTodo, setSearchTodo] = useState("")
@@ -26,7 +27,7 @@ function App() {
   const fetchTodos = async () => {
     if (!user) return;
     try {
-      const res = await fetch("http://localhost:5000/api/todos", {
+      const res = await fetch(`${API_URL}/api/todos`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -59,7 +60,7 @@ function App() {
     let newTodos = todos.filter((item) => item._id !== id)
     settodos(newTodos)
     try {
-      await fetch(`http://localhost:5000/api/todos/${id}`, {
+      await fetch(`${API_URL}/api/todos/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
@@ -89,7 +90,7 @@ function App() {
         settodos(newtodos)
 
         try {
-          await fetch(`http://localhost:5000/api/todos/${id}`, {
+          await fetch(`${API_URL}/api/todos/${id}`, {
             method: "DELETE",
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
           });
@@ -110,7 +111,7 @@ function App() {
 
   const handleAdd = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/todos", {
+      const res = await fetch(`${API_URL}/api/todos`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -140,7 +141,7 @@ function App() {
     newTodos[index].isCompleted = updatedStatus;
     settodos(newTodos)
     try {
-      await fetch(`http://localhost:5000/api/todos/${id}`, {
+      await fetch(`${API_URL}/api/todos/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
