@@ -1,6 +1,8 @@
 import React from 'react';
 import {useState, useEffect} from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const Profile = ({ user,setUser }) => {
   const [username,setUsername] = useState(user.name);
   const [editing,setEditing] = useState(false);
@@ -10,7 +12,7 @@ const handleSave = async () => {
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-      "http://localhost:5000/api/auth/update",
+      `${API_URL}/api/auth/update`,
       {
         method: "PUT",
         headers: {
