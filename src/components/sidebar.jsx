@@ -25,16 +25,6 @@ const Sidebar = ({ page, setPage, isOpen }) => {
           ))}
         </nav>
         
-        <div className="p-6 mt-auto">
-          <div className="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-gray-700 dark:to-gray-800 rounded-2xl p-5 border border-indigo-100 dark:border-gray-600 relative overflow-hidden">
-            <div className="absolute top-0 right-0 -mr-4 -mt-4 w-16 h-16 bg-blue-100 dark:bg-gray-600 rounded-full opacity-50"></div>
-            <h4 className="font-bold text-gray-800 dark:text-white mb-1 relative z-10">Pro Plan</h4>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 relative z-10">Get unlimited access</p>
-            <button className="w-full py-2.5 bg-white dark:bg-gray-900 text-blue-600 dark:text-blue-400 text-sm font-semibold rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-all relative z-10 hover:bg-blue-50 dark:hover:bg-gray-800">
-              Upgrade
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
